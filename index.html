@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foodie Khan – Order Food Online</title>
+<meta name="description" content="Burgers, pizza, momos and fries delivered hot and fresh in Pune. Order online with Cash on Delivery or UPI.">
+<meta name="theme-color" content="#0b0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍔%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0d0f;--card:#14171a;--line:#252a2f;--txt:#f5f3ee;--mut:#9ca3a9;--y:#ffc61a;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--txt);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+section{padding:clamp(28px,5vw,56px) 0}
+h2{font-size:clamp(1.3rem,1rem + 1.4vw,1.9rem);letter-spacing:-.01em;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#111;font-weight:700;padding:12px 22px;border-radius:99px;text-decoration:none;min-height:44px}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font:italic 800 1.5rem/1 Georgia,"Times New Roman",serif;color:var(--y);text-decoration:none;white-space:nowrap}
+.logo small{display:block;font:500 .62rem/1.2 system-ui,sans-serif;color:var(--mut);font-style:normal;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+nav a.l{display:none;padding:8px 12px;text-decoration:none;color:var(--mut)}
+nav a.l:hover{color:var(--txt)}
+.ib{position:relative;min-width:44px;height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card)}
+.ib .n{position:absolute;top:-4px;right:-4px;background:var(--y);color:#111;font:700 .72rem/1 system-ui;border-radius:99px;min-width:20px;padding:4px 5px;text-align:center}
+.ib .n:empty,.ib .n[data-z="0"]{display:none}
+.hero{display:grid;gap:24px;align-items:center;padding-top:clamp(20px,4vw,40px)}
+.hero h1{font-size:clamp(2.2rem,1.2rem + 5vw,4.4rem);line-height:1.02;letter-spacing:-.025em}
+.hero h1 em{color:var(--y);font-family:Georgia,serif}
+.hero p{color:var(--mut);margin:14px 0 24px;font-size:1.05rem}
+.hero .pic{aspect-ratio:4/3;border-radius:28px}
+.pic{position:relative;overflow:hidden;background:linear-gradient(135deg,#1d2125,#14171a);display:grid;place-items:center}
+.pic::before{content:attr(data-e);font-size:3rem;opacity:.55}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.pic img.ok{opacity:1}
+.cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:1 0 92px;display:grid;gap:4px;justify-items:center;padding:14px 8px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);font-size:.9rem}
+.cats button span{font-size:1.5rem}
+.cats button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:min(62%,220px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.row>*{scroll-snap-align:start}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:4/3}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb h3{font-size:1rem}
+.cb p{color:var(--mut);font-size:.86rem;flex:1}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.pr b{color:var(--y)}
+.add{width:44px;height:44px;border-radius:50%;background:var(--y);color:#111;font-size:1.5rem;font-weight:700;line-height:1}
+.offer{background:var(--y);color:#111;border-radius:28px;padding:clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.offer h2{margin:0;font-size:clamp(1.5rem,1rem + 2.5vw,2.6rem)}
+.offer .btn{background:#111;color:var(--y)}
+.tools{display:flex;gap:10px;margin-bottom:16px}
+.tools input{flex:1;min-width:0;padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.empty{color:var(--mut);padding:30px 0}
+.revs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rev .s{color:var(--y);letter-spacing:2px}
+.rev p{margin:8px 0;max-width:60ch}
+.rev small{color:var(--mut)}
+.help{display:grid;gap:24px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin-top:8px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.25rem}
+.db{flex:1;overflow-y:auto;padding:12px 18px}
+.li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.q{display:flex;align-items:center;gap:10px;grid-column:1/-1}
+.q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;padding:3px 0;color:var(--mut)}
+.tot.g{color:var(--txt);font-weight:700;font-size:1.1rem}
+form{display:grid;gap:10px;margin-top:14px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:var(--r);width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.steps{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0}
+.steps li{padding:10px 14px;border-radius:12px;border:1px solid var(--line);color:var(--mut)}
+.steps li.d{color:var(--txt);border-color:var(--y)}
+.ord{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:6px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,40px);background:var(--y);color:#111;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){nav a.l{display:block}.row{grid-auto-columns:220px}}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr}.help{grid-template-columns:1fr 1.4fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top">Foodie Khan<small>Good Food · Happy Mood</small></a>
+  <nav>
+    <a class="l" href="#menu">Menu</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#help">Help</a>
+    <button class="ib" id="trackBtn" aria-label="Track order">📍<span class="l2">Track</span></button>
+    <button class="ib" id="cartBtn" aria-label="Open cart">🛒<span class="n" id="count" data-z="0"></span></button>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <h1>Delicious food<br>delivered <em>fresh</em></h1>
+    <p>Hot · Fresh · On time. Burgers, pizza, momos and fries to your door.</p>
+    <a class="btn" href="#menu">Order now</a>
+  </div>
+  <div id="heroPic"></div>
+</section>
+
+<section class="wrap" aria-label="Categories"><div class="cats" id="cats"></div></section>
+
+<section class="wrap" id="popular"><h2>🔥 Popular right now</h2><div class="row" id="popRow"></div></section>
+
+<section class="wrap"><div class="offer">
+  <h2>Get 20% off your first order</h2><a class="btn" href="#menu">Order now</a>
+</div></section>
+
+<section class="wrap" id="menu"><h2>Menu</h2>
+  <div class="tools"><input id="q" type="search" placeholder="Search for food or items" aria-label="Search menu"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap" id="reviews"><h2>⭐ Customer reviews</h2>
+  <div class="revs">
+    <div class="rev"><div class="s">★★★★★</div><p>Best burgers in Pune! Delivery was super quick.</p><small>Aman S.</small></div>
+    <div class="rev"><div class="s">★★★★★</div><p>The Chicken Tikka Pizza is unreal. Ordering is so easy.</p><small>Priya K.</small></div>
+    <div class="rev"><div class="s">★★★★☆</div><p>Momos were hot and fresh. Great value.</p><small>Rohit D.</small></div>
+  </div>
+</section>
+
+<section class="wrap help" id="help">
+  <div><h2>Help &amp; support</h2><p style="color:var(--mut)">Questions about an order? Reach us directly.</p>
+    <div class="contact" id="contact"></div></div>
+  <div>
+    <details><summary>How long does delivery take?</summary><p>Usually 30–45 minutes depending on distance and order volume.</p></details>
+    <details><summary>Which payments are accepted?</summary><p>Cash on Delivery, PhonePe, Google Pay and any UPI app.</p></details>
+    <details><summary>How do I track my order?</summary><p>Tap “Track” at the top and enter the order ID shown after checkout.</p></details>
+    <details><summary>Can I cancel an order?</summary><p>Call us before the order reaches “Food Preparing”.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Foodie Khan <span id="ftel"></span></span><a href="#admin" id="adminLink">Owner login</a></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Your cart">
+  <div class="dh"><h2>Your cart</h2><button class="ib" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="db">
+    <div id="items"></div>
+    <div id="sum"></div>
+    <form id="co" hidden>
+      <input name="name" placeholder="Your name" required autocomplete="name">
+      <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,14}">
+      <textarea name="addr" rows="2" placeholder="Delivery address" required autocomplete="street-address"></textarea>
+      <select name="pay" aria-label="Payment method"><option>Cash on Delivery</option><option>PhonePe</option><option>Google Pay</option><option>Other UPI app</option></select>
+      <button class="btn" style="justify-content:center">Place order</button>
+    </form>
+  </div>
+</aside>
+
+<dialog id="trk"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Track order</h2><button class="ib" data-close aria-label="Close">✕</button></div>
+  <form id="tf" style="grid-template-columns:1fr auto"><input id="tid" placeholder="Order ID, e.g. FK1A2B3" required autocapitalize="characters"><button class="btn">Track</button></form>
+  <div id="tres"></div></dialog>
+
+<dialog id="adm"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Owner login</h2><button class="ib" data-close aria-label="Close">✕</button></div>
+  <form id="af"><input id="apw" type="password" placeholder="Password" required autocomplete="current-password"><button class="btn" style="justify-content:center">Log in</button></form>
+  <div id="ares"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== EDIT THESE ===== */
+const CONFIG = {
+  phone: "",            // e.g. "919876543210" (country code, no + or spaces)
+  whatsapp: "",         // same format; leave "" to hide WhatsApp
+  adminPassword: "change-me",
+  firstOrderDiscount: 0.2
+};
+/* img = file name without extension. Drop <img>.jpg / .png / .webp next to index.html (or in /images) and it is found automatically. */
+const MENU = [
+  {id:"classic-burger",name:"Classic Burger",price:250,cat:"Burgers",img:"burger",emoji:"🍔",desc:"Juicy patty, melted cheddar, fresh veggies",pop:1},
+  {id:"chicken-tikka-pizza",name:"Chicken Tikka Pizza",price:650,cat:"Pizza",img:"pizza",emoji:"🍕",desc:"Stretchy cheese on a hot, crisp base",pop:1},
+  {id:"masala-fries",name:"Masala Fries",price:180,cat:"Fries",img:"masala-fries",emoji:"🍟",desc:"Crisp fries tossed in spicy masala",pop:1},
+  {id:"cheese-fries",name:"Cheese Fries",price:220,cat:"Fries",img:"cheese-fries",emoji:"🍟",desc:"Fries loaded with melted cheese sauce"},
+  {id:"steamed-momos",name:"Steamed Momos",price:120,cat:"Momos",img:"steamed-momos",emoji:"🥟",desc:"Soft and hot, with spicy red chutney",pop:1},
+  {id:"pan-fried-momos",name:"Pan Fried Momos",price:150,cat:"Momos",img:"pan-fried-momos",emoji:"🥟",desc:"Golden-seared base, juicy filling"},
+  {id:"crispy-momos",name:"Crispy Sesame Momos",price:160,cat:"Momos",img:"crispy-momos",emoji:"🥟",desc:"Crunchy outside with a sweet-chilli dip"},
+  {id:"creamy-pasta",name:"Creamy Pasta",price:320,cat:"Pasta",img:"pasta",emoji:"🍝",desc:"Rich white-sauce pasta"},
+  {id:"cold-drink",name:"Cold Drink",price:60,cat:"Drinks",img:"cold-drink",emoji:"🥤",desc:"Chilled 300 ml"},
+  {id:"lava-cake",name:"Chocolate Lava Cake",price:280,cat:"Desserts",img:"lava-cake",emoji:"🍰",desc:"Warm cake with a molten centre",pop:1}
+];
+const CATS = [["All","✨"],["Burgers","🍔"],["Pizza","🍕"],["Momos","🥟"],["Pasta","🍝"],["Fries","🍟"],["Drinks","🥤"],["Desserts","🍰"]];
+const STEPS = ["Order placed","Food preparing","Out for delivery","Delivered"];
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "Rs. " + n.toLocaleString("en-IN");
+const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let cart = ls.get("fk_cart",{}), orders = ls.get("fk_orders",[]), cat = "All", admin = false;
+
+/* Auto-find images: tries root, /images, /assets with common extensions. Relative paths = works on GitHub Pages project sites. */
+const FOLDERS=["","images/","assets/"], EXTS=["jpg","png","webp","jpeg","avif"], found={};
+function pic(key, emoji, alt, eager){
+  const d=document.createElement("div"); d.className="pic"; d.dataset.e=emoji;
+  const i=new Image(); i.alt=alt; i.decoding="async"; if(!eager) i.loading="lazy";
+  const c=[]; FOLDERS.forEach(f=>EXTS.forEach(e=>c.push(f+key+"."+e)));
+  if(found[key]) c.unshift(found[key]);
+  let n=0;
+  i.onerror=()=>{ if(n<c.length) i.src=c[n++]; };
+  i.onload=()=>{ found[key]=i.src; i.classList.add("ok"); };
+  i.onerror(); d.append(i); return d;
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* ===== menu ===== */
+function card(m){
+  const a=document.createElement("article"); a.className="card";
+  a.append(pic(m.img,m.emoji,m.name));
+  const b=document.createElement("div"); b.className="cb";
+  b.innerHTML=`<h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="pr"><b>${money(m.price)}</b><button class="add" data-id="${m.id}" aria-label="Add ${esc(m.name)} to cart">+</button></div>`;
+  a.append(b); return a;
+}
+function renderMenu(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=MENU.filter(m=>(cat==="All"||m.cat===cat)&&(!q||(m.name+" "+m.desc+" "+m.cat).toLowerCase().includes(q)));
+  $("#grid").replaceChildren(...list.map(card));
+  if(!list.length){const p=document.createElement("p");p.className="empty";p.textContent="Nothing matches. Try another word or category.";$("#grid").append(p)}
+}
+function renderCats(){
+  $("#cats").replaceChildren(...CATS.map(([n,e])=>{
+    const b=document.createElement("button"); b.innerHTML=`<span>${e}</span>${n}`; b.setAttribute("aria-pressed",n===cat);
+    b.onclick=()=>{cat=n;renderCats();renderMenu();if(n!=="All")$("#menu").scrollIntoView()}; return b;
+  }));
+}
+$("#heroPic").append(pic("burger","🍔","Foodie Khan burger",true));
+$("#heroPic .pic").classList.add("hp");
+$("#popRow").replaceChildren(...MENU.filter(m=>m.pop).map(card));
+$("#q").addEventListener("input",renderMenu);
+
+/* ===== cart ===== */
+const items=()=>Object.keys(cart).map(id=>[MENU.find(m=>m.id===id),cart[id]]).filter(x=>x[0]);
+function totals(){const sub=items().reduce((s,[m,q])=>s+m.price*q,0);const disc=orders.length?0:Math.round(sub*CONFIG.firstOrderDiscount);return{sub,disc,total:sub-disc}}
+function drawCart(){
+  ls.set("fk_cart",cart);
+  const it=items(), n=it.reduce((s,x)=>s+x[1],0), t=totals();
+  const c=$("#count"); c.textContent=n||""; c.dataset.z=n;
+  $("#items").innerHTML=it.length?it.map(([m,q])=>`<div class="li"><b>${esc(m.name)}</b><span>${money(m.price*q)}</span><div class="q"><button data-d="-1" data-id="${m.id}" aria-label="Remove one">−</button>${q}<button data-d="1" data-id="${m.id}" aria-label="Add one">+</button></div></div>`).join(""):'<p class="empty">Your cart is empty. Add something tasty from the menu.</p>';
+  $("#sum").innerHTML=it.length?`<div class="tot"><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.disc?`<div class="tot"><span>First order 20% off</span><span>− ${money(t.disc)}</span></div>`:""}<div class="tot g"><span>Total</span><span>${money(t.total)}</span></div>`:"";
+  $("#co").hidden=!it.length;
+}
+function setCart(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];drawCart()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-id]"); if(!b) return;
+  if(b.classList.contains("add")){setCart(b.dataset.id,1);toast("Added to cart")} else setCart(b.dataset.id,+b.dataset.d);
+});
+const openCart=o=>{$("#drawer").classList.toggle("on",o);$("#ov").classList.toggle("on",o)};
+$("#cartBtn").onclick=()=>openCart(true); $("#closeCart").onclick=$("#ov").onclick=()=>openCart(false);
+
+/* ===== orders ===== */
+$("#co").addEventListener("submit",e=>{
+  e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)), t=totals();
+  const o={id:"FK"+Date.now().toString(36).slice(-5).toUpperCase(),...f,items:items().map(([m,q])=>({n:m.name,q,p:m.price})),total:t.total,status:0,t:Date.now()};
+  orders.unshift(o); ls.set("fk_orders",orders); cart={}; drawCart(); e.target.reset(); openCart(false);
+  showTrack(o.id,true);
+});
+function waLink(o){
+  const msg=`New order ${o.id}\n`+o.items.map(i=>`${i.q} x ${i.n}`).join("\n")+`\nTotal: ${money(o.total)}\nPayment: ${o.pay}\nName: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.addr}`;
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+function showTrack(id,placed){
+  const o=orders.find(x=>x.id===id.trim().toUpperCase()), r=$("#tres");
+  if(!$("#trk").open) $("#trk").showModal();
+  if(!o){r.innerHTML='<p class="empty">No order found with that ID on this device. Check the ID or call us.</p>';return}
+  r.innerHTML=(placed?`<p style="margin-top:12px"><b>Order placed!</b> Your order ID is <b style="color:var(--y)">${esc(o.id)}</b>. Save it to track your order.</p>`:"")+
+    `<ul class="steps">${STEPS.map((s,i)=>`<li class="${i<=o.status?"d":""}">${i<=o.status?"✓ ":""}${s}</li>`).join("")}</ul>`+
+    (placed&&CONFIG.whatsapp?`<a class="btn" style="width:100%;justify-content:center" target="_blank" rel="noopener" href="${esc(waLink(o))}">Send order on WhatsApp</a>`:"");
+  $("#tid").value=o.id;
+}
+$("#trackBtn").onclick=()=>{$("#tres").innerHTML="";$("#trk").showModal()};
+$("#tf").addEventListener("submit",e=>{e.preventDefault();showTrack($("#tid").value)});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+/* ===== owner view (this device only) ===== */
+function drawAdmin(){
+  $("#af").hidden=admin;
+  $("#ares").innerHTML=admin?(orders.length?orders.map(o=>`<div class="ord"><b>${esc(o.id)} · ${money(o.total)}</b><span>${esc(o.name)} · ${esc(o.phone)}</span><span>${esc(o.addr)}</span><span>${o.items.map(i=>i.q+"× "+esc(i.n)).join(", ")} · ${esc(o.pay)}</span><select data-oid="${esc(o.id)}" aria-label="Order status">${STEPS.map((s,i)=>`<option value="${i}"${i===o.status?" selected":""}>${s}</option>`).join("")}</select></div>`).join(""):'<p class="empty">No orders on this device yet.</p>'):"";
+}
+$("#ares").addEventListener("change",e=>{const o=orders.find(x=>x.id===e.target.dataset.oid);if(o){o.status=+e.target.value;ls.set("fk_orders",orders);toast("Status updated")}});
+$("#af").addEventListener("submit",e=>{e.preventDefault();if($("#apw").value===CONFIG.adminPassword){admin=true;drawAdmin()}else toast("Wrong password")});
+function openAdmin(){drawAdmin();$("#apw").value="";$("#adm").showModal()}
+$("#adminLink").onclick=e=>{e.preventDefault();openAdmin()};
+if(location.hash==="#admin") openAdmin();
+
+/* ===== contact ===== */
+(function(){
+  const c=$("#contact");
+  if(CONFIG.phone){
+    c.innerHTML=`<a class="btn" href="tel:+${esc(CONFIG.phone)}">📞 Call now</a>`+(CONFIG.whatsapp?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.whatsapp)}">💬 WhatsApp</a>`:"");
+    $("#ftel").textContent="· Phone: +"+CONFIG.phone;
+  } else c.innerHTML='<p style="color:var(--mut)">Contact number coming soon.</p>';
+})();
+renderCats(); renderMenu(); drawCart();
+</script>
+</body>
+</html>
